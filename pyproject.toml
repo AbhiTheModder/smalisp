@@ -1,16 +1,21 @@
 [build-system]
-requires = ["setuptools", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "smalisp"
-version = "0.1.0"
+version = "0.2.0"
 description = "A very simple language server for smali"
 authors = [{ name = "Abhi", email = "abhi@revengi.in" }]
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
-requires-python = ">=3.9"
-dependencies = [ "pygls", "PyYAML"]
+requires-python = ">=3.11"
+dependencies = [
+    "pygls>=3.0,<4",
+    "PyYAML>=6.0",
+    "tree-sitter>=0.25",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Programming Language :: Python :: 3",
@@ -23,14 +28,21 @@ homepage = "https://github.com/AbhiTheModder/smalis.git"
 source = "https://github.com/AbhiTheModder/smalis.git"
 issues = "https://github.com/AbhiTheModder/smalis/issues"
 
-[project.optional-dependencies]
-dev = [ "ruff" ]
+[dependency-groups]
+dev = [
+    "ruff",
+    "pytest",
+]
 
 [project.scripts]
 smalisp = "smalisp.__main__:main"
 
-[tool.setuptools.package-data]
-smalisp = ["grammar.yaml"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
-[tool.setuptools]
-packages = [ "smalisp" ]
+[tool.ruff]
+extend-exclude = ["smalisp/_vendor"]
+
+[tool.cibuildwheel]
+build = "cp311-* cp312-* cp313-*"
+skip = "*-win32 *-manylinux_i686 *-musllinux_i686"
