@@ -1,6 +1,7 @@
 # Python-generated files
 __pycache__/
 *.py[oc]
+*.so
 build/
 dist/
 wheels/
@@ -13,14 +14,13 @@ wheels/
 .direnv/
 .envrc
 .helix/
+editors/helix
 ty.toml
 *.smali
+!tests/fixtures/**/*.smali
 .ruff_cache/
 
 # Zed
 extensions/zed/grammars/
 *.wasm
 target/
-
-
-smalisp/grammar.yaml
