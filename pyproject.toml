@@ -34,8 +34,30 @@ dev = [
     "pytest",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "ruff",
+    "pytest",
+]
+
 [project.scripts]
 smalisp = "smalisp.__main__:main"
+
+[tool.setuptools.package-data]
+smalisp = ["grammar.yaml"]
+"smalisp._vendor.tree_sitter_smali" = ["*.pyi", "py.typed"]
+
+[tool.setuptools]
+packages = ["smalisp", "smalisp._vendor", "smalisp._vendor.tree_sitter_smali"]
+
+[[tool.setuptools.ext-modules]]
+name = "smalisp._vendor.tree_sitter_smali._binding"
+sources = [
+    "smalisp/_vendor/tree_sitter_smali/binding.c",
+    "smalisp/_vendor/tree_sitter_smali/parser.c",
+    "smalisp/_vendor/tree_sitter_smali/scanner.c",
+]
+include-dirs = ["smalisp/_vendor/tree_sitter_smali"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
