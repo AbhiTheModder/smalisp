@@ -1,6 +1,6 @@
 id = "smalisp"
 name = "Smalisp"
-version = "0.1.0"
+version = "0.2.0"
 schema_version = 1
 authors = ["Abhi <abhi@revengi.in>"]
 description = "Smali language support for zed"
@@ -8,7 +8,7 @@ repository = "https://github.com/AbhiTheModder/smalisp.git"
 
 [grammars.smali]
 repository = "https://github.com/tree-sitter-grammars/tree-sitter-smali"
-rev = "fdfa6a1febc43c7467aa7e937b87b607956f2346"
+rev = "cdf4fd71a6e24cc1da5b1061420f2489fc9e8ff3"
 
 [language_servers.smalisp]
 name = "Smali Language Server"
