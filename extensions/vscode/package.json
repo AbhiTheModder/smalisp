@@ -2,14 +2,16 @@
   "name": "smalisp",
   "displayName": "Smalisp",
   "description": "Smali language support for vscode",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "repository": "https://github.com/AbhiTheModder/smalisp",
   "publisher": "qbtaumai",
+  "license": "MIT",
+  "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.105.0"
   },
   "categories": [
-    "Other"
+    "Programming Languages"
   ],
   "activationEvents": [],
   "main": "./dist/extension.js",
