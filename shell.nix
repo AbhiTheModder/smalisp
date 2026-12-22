@@ -13,19 +13,22 @@ let
       "rust-src"
       "rust-analyzer"
     ];
+    targets = [
+      "wasm32-wasip2"
+    ];
   };
 
-  # https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/pygls/default.nix#L66
+  # https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/pygls/default.nix
   pygls = pkgs.python3Packages.buildPythonPackage rec {
     pname = "pygls";
-    version = "2.0.0";
+    version = "3.0.0";
     pyproject = true;
 
     src = pkgs.fetchFromGitHub {
       owner = "openlawlibrary";
       repo = "pygls";
       tag = "v${version}";
-      hash = "sha256-dQLK18EACiN+DpWp81Vgaan0mwtifhrmH4xwkqttKvg=";
+      hash = "sha256-LfkCAlrj3/Lv4keVSmjeh+KoY2TDSDcWPYn5YHq0KAE=";
     };
 
     nativeBuildInputs = [ pkgs.python3Packages.poetry-core ];
@@ -68,6 +71,8 @@ let
     ps: with ps; [
       pygls
       pyyaml
+      tree-sitter
+      pytest
     ]
   );
 in
@@ -114,8 +119,9 @@ pkgs.mkShell {
         cat > ty.toml << EOF
     [environment]
     python = "${python}"
+    [src]
+    exclude = ["smalisp/_vendor"]
     [rules]
-    possibly-unbound-attribute = "ignore"
     possibly-missing-attribute = "ignore"
     EOF
   '';
