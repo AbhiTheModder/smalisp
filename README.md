@@ -1,6 +1,24 @@
-# smalisp 
+# smalisp
 
-A very simple language server for smali with definition support & auto-completion.
+A language server for smali built on pygls and tree-sitter.
+
+## Features
+
+- Go to definition for labels, registers, method, field and class references,
+  within the file and across the workspace
+- Find references and rename, file-local and cross-file
+- Hover: opcode documentation from the vendored grammar, plus registers,
+  methods, fields, labels and classes
+- Completion: opcodes in opcode position, labels on branches, and
+  class/method/field names from the workspace index
+- Document and workspace symbols, folding ranges, selection ranges
+- Diagnostics: syntax errors with "did you mean" suggestions, unknown
+  opcodes, incomplete statements
+- Code actions: add missing `.super`/`.locals`, fix opcode and directive typos
+- The workspace index builds in the background, in parallel; a 22k-file
+  workspace indexes in about 22 seconds and lookups are instant
+- Optional Helix queries (text objects, tags, rainbow brackets) in
+  `editors/helix/`, see `editors/helix/README.md`
 
 | Code completion | Docs |
 | --------------- | ---- |
@@ -124,3 +142,32 @@ autocmd User lsp_setup call lsp#register_server({
 - Prerequisites: Emacs with lsp-mode and eglot options.
 - Setup: enable lsp for `smali-mode` and configure the server to run `smalisp`.
 - See lsp-mode docs for exact config syntax.
+
+## Development
+
+pip, uv and nix all work. Pick the one you already use:
+
+```shell
+# pip
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+ruff check smalisp tests scripts
+
+# uv
+uv sync
+uv run pytest
+uv run ruff check smalisp tests scripts
+
+# nix
+nix-shell   # python with the runtime deps, uv, and the rust wasm32-wasip2 target
+pip install -e .
+```
+
+The nix shell puts the runtime dependencies on `PYTHONPATH`, so any interpreter
+sees them; install smalisp itself into the one you use.
+
+The opcode grammar is vendored at `smalisp/grammar.yaml`; refresh it from the
+smalig repo with `python scripts/sync-grammar.py`. The tree-sitter-smali parser
+is vendored at `smalisp/_vendor/` and compiled into the wheel at build time;
+refresh it with `python scripts/sync-tree-sitter-smali.py` (bumps the pinned rev).

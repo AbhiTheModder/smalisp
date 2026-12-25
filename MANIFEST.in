@@ -1,0 +1,1 @@
+recursive-include smalisp/_vendor *.c *.h
