@@ -1,4 +1,7 @@
+<img src="extensions/vscode/images/icon.png" alt="smalisp icon" width="128px" align="left" />
+
 # smalisp
+[![VSCode Extension](https://github.com/AbhiTheModder/smalisp/actions/workflows/package-vscode.yml/badge.svg)](https://github.com/AbhiTheModder/smalisp/actions/workflows/package-vscode.yml) [![Python Package](https://github.com/AbhiTheModder/smalisp/actions/workflows/python-publish.yml/badge.svg)](https://github.com/AbhiTheModder/smalisp/actions/workflows/python-publish.yml) [![PyPI](https://img.shields.io/pypi/v/smalisp.svg)](https://pypi.org/project/smalisp/) [![Python Version](https://img.shields.io/pypi/pyversions/smalisp.svg)](https://pypi.org/project/smalisp/)
 
 A language server for smali built on pygls and tree-sitter.
 
