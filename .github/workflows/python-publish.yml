@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - uses: pypa/cibuildwheel@v4
+      - uses: pypa/cibuildwheel@v3
         with:
           package-dir: .
           output-dir: dist
