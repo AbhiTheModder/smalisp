@@ -3,9 +3,11 @@ name: Build VSCode Extension
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   build-and-release:
@@ -29,11 +31,15 @@ jobs:
         run: npm run package
 
       - name: Install vsce
-        run: npm install -g @vscode/vsce
+        run: npm install -g @vscode/vsce@4
 
       - name: Package VSIX
         working-directory: extensions/vscode
         run: vsce package --no-dependencies
+
+      - name: Publish to Marketplace
+        working-directory: extensions/vscode
+        run: vsce publish --no-dependencies --oidc
 
       - name: Get version from package.json
         id: version
@@ -44,6 +50,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: extensions/vscode/*.vsix
+          tag_name: v${{ steps.version.outputs.version }}
           name: Release v${{ steps.version.outputs.version }}
           draft: false
           prerelease: false
