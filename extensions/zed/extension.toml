@@ -1,6 +1,6 @@
 id = "smalisp"
 name = "Smalisp"
-version = "0.2.0"
+version = "0.2.1"
 schema_version = 1
 authors = ["Abhi <abhi@revengi.in>"]
 description = "Smali language support for zed"

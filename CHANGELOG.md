@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.1] - 2026-12-27
+
+### Fixed
+- Opcode completion for partially typed words, including suffixes (`const/`,
+  `const-s`) and statements swallowed by error recovery
+
 ## [0.2.0] - 2026-12-25
 
 Full language server rewrite on tree-sitter.

@@ -2,7 +2,7 @@
   "name": "smalisp",
   "displayName": "Smalisp",
   "description": "Smali language support for vscode",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "repository": "https://github.com/AbhiTheModder/smalisp",
   "publisher": "qbtaumai",
   "license": "MIT",

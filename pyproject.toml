@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "smalisp"
-version = "0.2.0"
+version = "0.2.1"
 description = "A very simple language server for smali"
 authors = [{ name = "Abhi", email = "abhi@revengi.in" }]
 license = "MIT"

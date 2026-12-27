@@ -212,7 +212,7 @@ wheels = [
 
 [[package]]
 name = "smalisp"
-version = "0.2.0"
+version = "0.2.1"
 source = { editable = "." }
 dependencies = [
     { name = "pygls" },
