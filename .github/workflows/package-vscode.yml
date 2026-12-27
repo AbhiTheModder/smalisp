@@ -3,7 +3,6 @@ name: Build VSCode Extension
 on:
   release:
     types: [published]
-  workflow_dispatch:
 
 permissions:
   contents: write
