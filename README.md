@@ -20,12 +20,14 @@ A language server for smali built on pygls and tree-sitter.
 - Code actions: add missing `.super`/`.locals`, fix opcode and directive typos
 - The workspace index builds in the background, in parallel; a 22k-file
   workspace indexes in about 22 seconds and lookups are instant
-- Optional Helix queries (text objects, tags, rainbow brackets) in
-  `editors/helix/`, see `editors/helix/README.md`
 
 | Code completion | Docs |
-| --------------- | ---- |
-| <img width="1920" height="1048" alt="image" src="https://github.com/user-attachments/assets/b7ce2159-a76d-4ee5-9003-aa31ab1d2a6e" /> | <img width="1920" height="1048" alt="image" src="https://github.com/user-attachments/assets/898c49ba-5295-490a-a97c-619b2bd8226f" /> |
+| :---: | :---: |
+| <img width="898" height="626" alt="image" src="https://github.com/user-attachments/assets/b9eb0a27-5dc8-4a93-ba81-1edc7e6aeee1" /> | <img width="930" height="805" alt="image" src="https://github.com/user-attachments/assets/8dee501a-45b2-42ce-9371-1a2eae4e3193" /> |
+| **References** | **Suggestions** |
+| <img width="629" height="612" alt="image" src="https://github.com/user-attachments/assets/d4a94550-1bc2-4f8b-8e53-b66e4119a470" /> | <img width="571" height="600" alt="image" src="https://github.com/user-attachments/assets/af352a73-d704-4219-9724-2e4f6e0f0016" /> |
+| **Diagnostics** | **Symbols**
+| <img width="735" height="620" alt="image" src="https://github.com/user-attachments/assets/1af14a80-2a5b-46bf-bb7b-7350e324a274" /> | <img width="933" height="593" alt="image" src="https://github.com/user-attachments/assets/a45e043e-2d0b-4364-97bb-74a8ed1aa74c" /> |
 
 # Installation
 
