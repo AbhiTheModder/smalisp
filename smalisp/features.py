@@ -39,6 +39,10 @@ FOLDABLE_TYPES = {
 
 LABEL_REFERENCE_PARENTS = {"expression", "catch_directive"}
 
+_OPCODE_WORD_CHARS = frozenset(
+    "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-/"
+)
+
 
 def _class_name(tree: DocumentTree) -> str | None:
     directive = _find_first(tree.tree.root_node, "class_directive")
@@ -1028,21 +1032,12 @@ def _opcode_prefix(tree: DocumentTree, node: Node, row: int, col: int, line_byte
         return None
 
     if ctx.type == "ERROR":
-        if ctx.parent is None or ctx.parent.type not in (
-            "method_definition",
-            "class_definition",
-        ):
+        word = line_bytes[:col].decode("utf-8", errors="replace").lstrip()
+        if not word:
+            return ""
+        if not _OPCODE_WORD_CHARS.issuperset(word):
             return None
-        if ctx.start_point.row != row:
-            return None
-        start = ctx.start_point.column
-        # A complete opcode before the cursor means argument position.
-        for child in ctx.children:
-            if child.type == "opcode" and tuple(child.end_point) <= (row, col):
-                return None
-        if line_bytes[:start].strip():
-            return None
-        return line_bytes[start:col].decode("utf-8")
+        return word
 
     # method_definition / class_definition: fresh statement line.
     if line_bytes[:col].strip():

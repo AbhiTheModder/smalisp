@@ -91,6 +91,31 @@ def test_prefix_partial_opcode_error_node():
     assert prefix_at(HEADER + "    if-\n" + FOOTER, 4, 7) == "if-"
 
 
+def test_prefix_partial_opcode_swallowed_by_directive():
+    source = (
+        HEADER
+        + '    .local v0, "namedLocal":I\n'
+        + "\n"
+        + "    cons\n"
+        + "    iget v1, p0, LTest;->myField:I\n"
+        + FOOTER
+    )
+    assert prefix_at(source, 6, 8) == "cons"
+
+
+def test_prefix_partial_opcode_before_label():
+    source = HEADER + "    cons\n    :cond_0\n    return-void\n" + FOOTER
+    assert prefix_at(source, 4, 8) == "cons"
+
+
+def test_prefix_opcode_slash_continuation():
+    assert prefix_at(HEADER + "    const/\n" + FOOTER, 4, 10) == "const/"
+
+
+def test_prefix_opcode_hyphen_continuation():
+    assert prefix_at(HEADER + "    const-s\n" + FOOTER, 4, 11) == "const-s"
+
+
 def test_prefix_full_opcode_at_token_end():
     assert prefix_at(HEADER + "    move\n" + FOOTER, 4, 8) == "move"
 
